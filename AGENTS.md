@@ -83,9 +83,17 @@ A change in one file often needs a change in another. Check these pairs before y
 - Keep commits small and focused on one topic. Write commit messages in the imperative, for example `Add dispute flow requirements`.
 - Do not commit the blueprint `.pptx` or other source files with client data unless asked.
 
+## Visual style (`docs/`)
+
+- **TradeSetu** is a placeholder product name, not a decision. Keep it in one place per page (logo, titles) so it is easy to replace.
+- Clean enterprise look: Inter font, indigo primary (`#4f46e5` light, `#6366f1` dark), marigold (`#f59e0b`) only as a small accent, soft status colours, 12px card corners.
+- Colour tokens are CSS variables at the top of `assets/prototype.css` and `assets/style.css`. Keep the two files in sync, and define every colour for both light and dark mode.
+- Status is never shown by colour alone: every status pill has a text label.
+- Chart colours were checked for contrast and colour-blindness. A single-series chart uses one hue, highlights at most one bar, has a hover tooltip and a "View as table" option.
+
 ## Clickable prototype (`docs/*-prototype.html`)
 
-- Vanilla HTML, CSS and JavaScript, no build step and no external libraries.
+- Vanilla HTML, CSS and JavaScript, no build step and no JavaScript libraries. The only external request is the Inter font from Google Fonts.
 - One page with hash routes (`#dashboard`, `#search`, `#rfq-new`, `#bids`, `#po`, `#approvals`, `#pay`, `#track`, `#orders`). Each screen is a function in `SCREENS`; buttons use `data-action`, inputs use `data-change`.
 - Demo state lives in `sessionStorage` only. A "view as" picker switches between requester, approvers and finance.
 - If a screen is opened directly, `ensure()` fills in earlier steps and shows a note saying so.

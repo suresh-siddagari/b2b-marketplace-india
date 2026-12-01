@@ -1,11 +1,15 @@
 :root {
-  --bg: #f8fafc;
+  /* Brand tokens: keep in sync with assets/prototype.css */
+  --bg: #f7f8fa;
   --surface: #ffffff;
   --text: #0f172a;
-  --muted: #475569;
-  --border: #e2e8f0;
-  --accent: #2563eb;
-  --accent-soft: #dbeafe;
+  --muted: #64748b;
+  --border: #e6e8ec;
+  --accent: #4f46e5;
+  --accent-text: #4338ca;
+  --accent-soft: #eef2ff;
+  --marigold: #f59e0b;
+  --shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 4px 12px rgba(15, 23, 42, .04);
 
   /* Lane colours: fill / stroke (keep in sync with assets/flows.js) */
   --lane-ca-fill: #ede9fe;  --lane-ca-stroke: #7c3aed;
@@ -20,13 +24,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b1120;
+    --bg: #0b0f19;
     --surface: #111827;
-    --text: #e2e8f0;
+    --text: #f1f5f9;
     --muted: #94a3b8;
     --border: #1f2937;
-    --accent: #60a5fa;
-    --accent-soft: #172554;
+    --accent: #6366f1;
+    --accent-text: #a5b4fc;
+    --accent-soft: #1e1b4b;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .4);
 
     --lane-ca-fill: #2e1065;  --lane-ca-stroke: #a78bfa;
     --lane-rq-fill: #172554;  --lane-rq-stroke: #60a5fa;
@@ -47,10 +53,11 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-a { color: var(--accent); }
+a { color: var(--accent-text); }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 
@@ -204,3 +211,28 @@ th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: upp
   /* Keep diagram text readable on phones; the card scrolls sideways instead. */
   .diagram svg { min-width: 560px; }
 }
+
+/* ---------- TradeSetu brand layer ---------- */
+h1, h2 { letter-spacing: -.02em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; position: relative; flex: none; }
+.brand-mark svg { width: 19px; height: 19px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.brand-mark::after { content: ""; position: absolute; right: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--marigold); border: 2px solid var(--surface); }
+.brand small { font-weight: 500; color: var(--muted); font-size: 13px; }
+.site-nav a[aria-current="page"] { color: var(--accent-text); }
+.card, .journey a, .journey .step { box-shadow: var(--shadow); }
+.journey a::before, .journey .step::before { color: var(--accent-text); }
+.intro {
+  position: relative; overflow: hidden; border-radius: 16px; padding: 32px 28px; margin-bottom: 32px;
+  background: linear-gradient(120deg, #312e81 0%, #4f46e5 55%, #6366f1 100%); color: #fff;
+}
+.intro::before { content: ""; position: absolute; right: -60px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 158, 11, .35), transparent 65%); }
+.intro::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 18px 18px; mask-image: linear-gradient(90deg, transparent 40%, #000); }
+.intro > * { position: relative; z-index: 1; }
+.intro .eyebrow { font-size: 13px; font-weight: 600; opacity: .8; margin-bottom: 6px; }
+.intro .lead { color: rgba(255,255,255,.9); margin-bottom: 0; }
+.intro a { color: #fff; }
+.intro .cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; background: #fff; color: #312e81; font-weight: 600; font-size: 15px; padding: 10px 16px; border-radius: 10px; text-decoration: none; }
+.intro .cta:hover { background: #eef2ff; }
+.result { border-left-color: var(--accent); }
+@media (max-width: 600px) { .intro { padding: 24px 20px; } }

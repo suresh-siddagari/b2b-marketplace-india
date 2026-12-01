@@ -32,7 +32,7 @@ The system has **three separate web portals**, all built on **one versioned REST
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture plan for three separate portals |
 | [API.md](API.md) | REST API structure, example endpoints and state machines |
 | [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | Open decisions and questions to confirm |
-| [docs/](docs/) | Static site for GitHub Pages: user flows for each portal (buyer done) and a clickable buyer portal prototype (`docs/buyer-prototype.html`) |
+| [docs/](docs/) | Static site for GitHub Pages: user flows for each portal (buyer done) and a clickable buyer portal prototype (`docs/buyer-prototype.html`), branded with the placeholder name *TradeSetu* |
 
 ## Delivery plan (from the blueprint)
 

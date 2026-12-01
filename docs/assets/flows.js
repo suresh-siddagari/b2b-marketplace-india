@@ -31,7 +31,7 @@ mermaid.initialize({
   startOnLoad: false,
   theme: 'base',
   securityLevel: 'strict',
-  fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
   flowchart: { curve: 'basis', useMaxWidth: true, padding: 12 },
   themeVariables: dark
     ? {
@@ -57,4 +57,5 @@ mermaid.initialize({
       },
 });
 
+await document.fonts.ready;
 await mermaid.run({ querySelector: 'pre.mermaid' });

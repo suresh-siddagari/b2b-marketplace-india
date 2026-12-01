@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>B2B Marketplace User Flows</title>
+  <title>TradeSetu User Flows</title>
   <meta name="description" content="User flows for the buyer portal, supplier portal and admin console of the B2B Marketplace India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html">B2B Marketplace India</a>
+      <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-7 15-7 18 0"/><path d="M3 17h18M7 17v-4M12 17v-6M17 17v-4"/></svg></span>TradeSetu <small>Design docs</small></a>
       <nav class="site-nav" aria-label="Portals">
         <a href="index.html" aria-current="page">Overview</a>
         <a href="buyer.html">Buyer portal</a>
@@ -23,8 +26,12 @@
 
   <main>
     <div class="wrap">
-      <h1>User flows</h1>
-      <p class="lead">A B2B procurement marketplace for India. Verified buyers and suppliers trade through RFQs, purchase orders, escrow payment, goods receipt and settlement. These pages show how each type of user moves through the three portals.</p>
+      <section class="intro">
+        <div class="eyebrow">TradeSetu · B2B procurement marketplace for India</div>
+        <h1>User flows</h1>
+        <p class="lead">A B2B procurement marketplace for India. Verified buyers and suppliers trade through RFQs, purchase orders, escrow payment, goods receipt and settlement. These pages show how each type of user moves through the three portals.</p>
+        <a class="cta" href="buyer-prototype.html">Try the buyer prototype →</a>
+      </section>
 
       <section class="grid grid-3" aria-label="Portals">
         <a class="card portal-card" href="buyer.html" style="text-decoration:none;color:inherit">
@@ -44,7 +51,6 @@
           <p>The platform team verifies companies (KYB), manages accounts, commissions and settlements, and monitors the platform.</p>
         </div>
       </section>
-      <p style="margin-top:16px"><a href="buyer-prototype.html"><strong>Try the clickable buyer portal prototype →</strong></a> <span class="muted">Search, RFQ, bid comparison, PO approval with MFA, escrow payment and goods receipt, with sample data.</span></p>
 
       <section class="section">
         <h2>End-to-end flow</h2>
