@@ -6,7 +6,7 @@ Guidance for AI coding agents working in this repository.
 
 Planning documents for a **B2B procurement marketplace for India**: buyers and suppliers trade through RFQs, POs, escrow payment, goods receipt and settlement, governed by a platform admin team.
 
-The repo is in the **Discovery and design phase**. It contains **only Markdown documents, no code**. There is no build, lint or test command yet. Do not invent one, and do not add code, scaffolding or config unless asked.
+The repo is in the **Discovery and design phase**. It contains Markdown planning documents and a static HTML site of user flows in `docs/`. There is **no application code** and no build, lint or test command yet. Do not invent one, and do not add code, scaffolding or config unless asked.
 
 ## Files
 
@@ -17,6 +17,7 @@ The repo is in the **Discovery and design phase**. It contains **only Markdown d
 | `ARCHITECTURE.md` | Three-portal architecture, tiers, design choices, data and integrations | A design choice is made or changed |
 | `API.md` | REST principles, example endpoints, RFQ and PO state machines | Endpoints, route groups or states change |
 | `OPEN-QUESTIONS.md` | Blueprint decisions (D1–D5) and analysis questions (Q1–Q7) | A question is raised or answered |
+| `docs/` | Site for GitHub Pages: `index.html`, a flow page per portal (`assets/style.css`, `assets/flows.js`), and a clickable prototype per portal (`buyer-prototype.html` with `assets/prototype.css`, `assets/prototype.js`) | A flow, screen, role, requirement or state that a page shows changes |
 
 The source for all of this is the solution blueprint `B2B-Pitch.pptx` (SPEC-B2B-MKT-001). It is **not** in the repo.
 
@@ -64,8 +65,30 @@ A change in one file often needs a change in another. Check these pairs before y
 - An open question answered → update `OPEN-QUESTIONS.md` (mark it answered with the decision) **and** remove "to be confirmed" / **(suggestion)** wording in the other files.
 - New design choice → `ARCHITECTURE.md`; if it is not confirmed, also add a `Dn` or `Qn` entry.
 - New document → add it to the **Documents** table in `README.md`.
+- Requirement, role or RFQ/PO state changed → check the matching flow in `docs/<portal>.html`.
+
+## User flow site (`docs/`)
+
+- Plain HTML and CSS, no build step. GitHub Pages serves the `docs/` folder from `main`.
+- Diagrams are Mermaid `flowchart TB` blocks inside `<pre class="mermaid">`, drawn by `assets/flows.js` (Mermaid loaded from a CDN with a pinned version).
+- Each lane is a `subgraph` whose ID sets its colour: `CA` company admin, `RQ` requester, `AP` approver, `FI` finance, `BU` any buyer user, `SYS` platform, `SUP` supplier, `PA` platform admin. Colours live in both `assets/style.css` and `assets/flows.js`; keep them in sync.
+- Declare every node inside its lane's `subgraph`, or Mermaid places it outside the lane.
+- Always quote node labels (`["..."]`) and do not use `<` or `&` in them.
+- Each flow section has: goal, requirement IDs, roles, diagram, steps, screens and the result status.
+- Show only confirmed behaviour. Leave out flows that depend on open questions (for example partial delivery, returns and disputes).
+- To preview, serve the folder (`python3 -m http.server` in `docs/`); module scripts do not load from `file://`.
 
 ## Git
 
 - Keep commits small and focused on one topic. Write commit messages in the imperative, for example `Add dispute flow requirements`.
 - Do not commit the blueprint `.pptx` or other source files with client data unless asked.
+
+## Clickable prototype (`docs/*-prototype.html`)
+
+- Vanilla HTML, CSS and JavaScript, no build step and no external libraries.
+- One page with hash routes (`#dashboard`, `#search`, `#rfq-new`, `#bids`, `#po`, `#approvals`, `#pay`, `#track`, `#orders`). Each screen is a function in `SCREENS`; buttons use `data-action`, inputs use `data-change`.
+- Demo state lives in `sessionStorage` only. A "view as" picker switches between requester, approvers and finance.
+- If a screen is opened directly, `ensure()` fills in earlier steps and shows a note saying so.
+- Sample data only: fictional companies and people, and GSTINs and bank details marked "(sample)". Never use real company identifiers or bank details.
+- Money is in rupees with Indian digit grouping (`en-IN`). GST must follow the rule: CGST + SGST when supplier and delivery are in the same state, IGST otherwise.
+- Keep it working at 375px wide with no sideways page scroll, and in dark mode.

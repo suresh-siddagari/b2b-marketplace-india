@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buyer Portal Prototype</title>
+  <meta name="description" content="Clickable prototype of the buyer portal: search, RFQ, bid comparison, PO approval, escrow payment and goods receipt. Sample data only.">
+  <link rel="stylesheet" href="assets/prototype.css">
+  <script type="module" src="assets/prototype.js"></script>
+</head>
+<body>
+  <div class="proto-banner">
+    Prototype with sample data. Nothing is saved or sent.
+    <a href="buyer.html">User flows</a> ·
+    <a href="#" data-action="reset-demo">Reset demo</a>
+  </div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-mark">B2B</span>
+        <span>Marketplace<small>Buyer portal</small></span>
+      </div>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+      <div class="company">
+        <strong>Shakti Engineering Pvt Ltd</strong>
+        Pune plant · KYB verified
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <form class="topsearch" id="search-form" role="search">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="q" placeholder="Search by product, SKU, MPN or HSN code" aria-label="Search the catalog">
+        </form>
+        <div class="top-actions">
+          <a class="icon-btn" href="#rfq-new" title="RFQ list" aria-label="RFQ list">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+            <span class="dot" id="rfq-count" hidden>0</span>
+          </a>
+          <button class="icon-btn" title="Notifications" aria-label="Notifications" data-action="toast" data-msg="Demo: opens the notification centre">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+            <span class="dot">3</span>
+          </button>
+          <div class="user">
+            <span class="avatar" id="avatar">PS</span>
+            <label class="who"><span class="muted small" style="display:block">Demo: view as</span></label>
+            <select id="role" aria-label="Demo: view as user"></select>
+          </div>
+        </div>
+      </header>
+      <main id="screen" aria-live="polite"></main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><p style="padding:16px">This prototype needs JavaScript.</p></noscript>
+</body>
+</html>

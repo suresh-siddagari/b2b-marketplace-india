@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buyer Portal Flows</title>
+  <meta name="description" content="User flows for the buyer portal of the B2B Marketplace India, from KYB onboarding to goods receipt.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/flows.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">B2B Marketplace India</a>
+      <nav class="site-nav" aria-label="Portals">
+        <a href="index.html">Overview</a>
+        <a href="buyer.html" aria-current="page">Buyer portal</a>
+        <a href="buyer-prototype.html">Buyer prototype</a>
+        <a class="disabled" aria-disabled="true">Supplier portal</a>
+        <a class="disabled" aria-disabled="true">Admin console</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <h1>Buyer portal</h1>
+      <p class="lead">How buyer companies onboard, find products, run RFQs, approve and pay for purchase orders, and confirm delivery. Each flow shows one lane per role, so you can see who does what and where work is handed over.</p>
+      <p><a href="buyer-prototype.html"><strong>Open the clickable prototype →</strong></a> <span class="muted">Click through flows 3 to 9 with sample data.</span></p>
+
+      <!-- Roles -->
+      <section aria-labelledby="roles">
+        <h2 id="roles">Roles and lanes</h2>
+        <div class="card table-scroll">
+          <table>
+            <tr><th>Lane</th><th>Who</th><th>Main tasks</th></tr>
+            <tr><td><span class="chip lane-chip CA">Company admin</span></td><td>Buyer company</td><td>Registers the company, sets up branches, users, roles and spend limits</td></tr>
+            <tr><td><span class="chip lane-chip RQ">Requester</span></td><td>Buyer company</td><td>Searches the catalog, creates RFQs, compares bids, creates POs, confirms goods receipt</td></tr>
+            <tr><td><span class="chip lane-chip AP">Approver</span></td><td>Buyer company</td><td>Approves or rejects POs within their spend limit, with MFA</td></tr>
+            <tr><td><span class="chip lane-chip FI">Finance</span></td><td>Buyer company</td><td>Pays approved POs into escrow, downloads invoices</td></tr>
+            <tr><td><span class="chip lane-chip BU">Buyer user</span></td><td>Buyer company</td><td>Any of the roles above, for shared tasks such as reports</td></tr>
+            <tr><td><span class="chip lane-chip SYS">Platform</span></td><td>System</td><td>Automatic checks, background jobs and notifications</td></tr>
+            <tr><td><span class="chip lane-chip SUP">Supplier</span></td><td>Supplier company</td><td>Bids on RFQs, accepts POs, dispatches goods</td></tr>
+            <tr><td><span class="chip lane-chip PA">Platform admin</span></td><td>Platform team</td><td>Reviews KYB, releases escrow in settlement runs</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- Journey -->
+      <section class="section" aria-labelledby="journey">
+        <h2 id="journey">Buyer journey</h2>
+        <p class="muted">Nine flows, in the order a new buyer company meets them. Select a flow to jump to it.</p>
+        <ol class="journey">
+          <li><a href="#f1"><strong>Sign-up and KYB</strong><small>BUY-01</small></a></li>
+          <li><a href="#f2"><strong>Team and branch setup</strong><small>BUY-02</small></a></li>
+          <li><a href="#f3"><strong>Catalog search</strong><small>BUY-03</small></a></li>
+          <li><a href="#f4"><strong>Create and publish an RFQ</strong><small>BUY-04, BUY-05</small></a></li>
+          <li><a href="#f5"><strong>Compare bids and negotiate</strong><small>BUY-06, BUY-07</small></a></li>
+          <li><a href="#f6"><strong>Create and approve a PO</strong><small>BUY-08, BUY-09</small></a></li>
+          <li><a href="#f7"><strong>Pay into escrow</strong><small>BUY-10</small></a></li>
+          <li><a href="#f8"><strong>Delivery and goods receipt</strong><small>BUY-11</small></a></li>
+          <li><a href="#f9"><strong>Documents, history and reports</strong><small>BUY-12, BUY-13</small></a></li>
+        </ol>
+      </section>
+
+      <!-- Flow 1 -->
+      <section class="section" id="f1">
+        <div class="flow-head">
+          <h2><span class="flow-num">1</span>Sign-up and KYB</h2>
+          <a class="top" href="#top">Back to top</a>
+        </div>
+        <p class="flow-goal">A new buyer company registers and gets verified, so its users can trade on the platform.</p>
+        <ul class="chips">
+          <li class="chip req">BUY-01</li>
+          <li class="chip lane-chip CA">Company admin</li>
+          <li class="chip lane-chip SYS">Platform</li>
+          <li class="chip lane-chip PA">Platform admin</li>
+        </ul>
+        <div class="card diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph CA["Company admin"]
+    ca1(["Sign up"]) --> ca2["Verify email and mobile number"] --> ca3["Enter company details"] --> ca4["Enter GSTIN and PAN"]
+    ca5["Upload KYB documents"] --> ca6["Submit for review"]
+    ca7["Add missing details or documents"]
+    ca8(["Company active"])
+    ca9(["Application rejected"])
+  end
+  subgraph SYS["Platform"]
+    sy1["Verify GSTIN and PAN"] --> sy2{"Valid?"}
+  end
+  subgraph PA["Platform admin"]
+    pa1["Review in KYB queue"] --> pa2{"Decision"}
+  end
+  ca4 --> sy1
+  sy2 -->|No| ca4
+  sy2 -->|Yes| ca5
+  ca6 --> pa1
+  pa2 -->|Approve| ca8
+  pa2 -->|Need more info| ca7
+  ca7 --> ca6
+  pa2 -->|Reject| ca9
+</pre>
+        </div>
+        <div class="grid grid-2 details">
+          <div class="card">
+            <h3>Steps</h3>
+            <ol>
+              <li>The company admin signs up and verifies their email and mobile number.</li>
+              <li>They enter company details, GSTIN and PAN. The platform checks GSTIN and PAN right away; if they are not valid, the admin corrects them.</li>
+              <li>They upload the KYB documents and submit the application.</li>
+              <li>A platform admin reviews it in the KYB queue and approves, rejects or asks for more information.</li>
+              <li>The company admin is notified of the decision. If more information is needed, they add it and resubmit.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Screens</h3>
+            <ul>
+              <li>Sign-up and verification</li>
+              <li>Company details form</li>
+              <li>GSTIN and PAN form</li>
+              <li>Document upload</li>
+              <li>Application status page</li>
+            </ul>
+          </div>
+        </div>
+        <p class="result"><strong>Result:</strong> the company is active and can set up its team (flow 2).</p>
+      </section>
+
+      <!-- Flow 2 -->
+      <section class="section" id="f2">
+        <div class="flow-head">
+          <h2><span class="flow-num">2</span>Team and branch setup</h2>
+          <a class="top" href="#top">Back to top</a>
+        </div>
+        <p class="flow-goal">The company admin sets up branches and users, and decides who can approve what.</p>
+        <ul class="chips">
+          <li class="chip req">BUY-02</li>
+          <li class="chip lane-chip CA">Company admin</li>
+          <li class="chip lane-chip BU">Buyer user</li>
+        </ul>
+        <div class="card diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph CA["Company admin"]
+    ca1(["Company active"]) --> ca2["Add branches"] --> ca3["Invite users by email"] --> ca4["Assign role and branch to each user"] --> ca5["Set spend limits for approvers"] --> ca6["Set approval levels by amount and branch"] --> ca7(["Team ready"])
+  end
+  subgraph BU["Invited user"]
+    bu1["Accept invitation"] --> bu2["Set password"] --> bu3{"Approver?"}
+    bu3 -->|Yes| bu4["Set up MFA"] --> bu5(["Can sign in"])
+    bu3 -->|No| bu5
+  end
+  ca3 --> bu1
+</pre>
+        </div>
+        <div class="grid grid-2 details">
+          <div class="card">
+            <h3>Steps</h3>
+            <ol>
+              <li>The company admin adds the company's branches.</li>
+              <li>They invite users by email and give each user a role (requester, approver, finance or company admin) and a branch.</li>
+              <li>They set a spend limit for each approver and the approval levels by PO amount and branch.</li>
+              <li>Invited users accept the invitation and set a password. Approvers must also set up MFA.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Screens</h3>
+            <ul>
+              <li>Branch list and branch form</li>
+              <li>User list and invite form</li>
+              <li>Approval rules and spend limits</li>
+              <li>Accept invitation and MFA setup</li>
+            </ul>
+          </div>
+        </div>
+        <p class="result"><strong>Result:</strong> users can sign in, and POs will be routed to the right approvers (flow 6).</p>
+      </section>
+
+      <!-- Flow 3 -->
+      <section class="section" id="f3">
+        <div class="flow-head">
+          <h2><span class="flow-num">3</span>Catalog search</h2>
+          <a class="top" href="#top">Back to top</a>
+        </div>
+        <p class="flow-goal">A requester finds the products they need and adds them to an RFQ.</p>
+        <ul class="chips">
+          <li class="chip req">BUY-03</li>
+          <li class="chip lane-chip RQ">Requester</li>
+          <li class="chip lane-chip SYS">Platform</li>
+        </ul>
+        <div class="card diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph RQ["Requester"]
+    rq1(["Start"]) --> rq2["Search by SKU, MPN, HSN code or category"]
+    rq3["Filter by price, category and supplier rating"] --> rq4["Open product page"] --> rq5{"Right product?"}
+    rq5 -->|No| rq2
+    rq5 -->|Yes| rq6["Add item to RFQ list"] --> rq7(["Go to create RFQ"])
+    rq4 -.->|optional| rq8["View supplier storefront"]
+  end
+  subgraph SYS["Platform"]
+    sy1["Return matching products"]
+  end
+  rq2 --> sy1 --> rq3
+</pre>
+        </div>
+        <div class="grid grid-2 details">
+          <div class="card">
+            <h3>Steps</h3>
+            <ol>
+              <li>The requester searches by SKU, manufacturer part number (MPN), HSN code or category.</li>
+              <li>They narrow the results with filters for price, category and supplier rating.</li>
+              <li>They open a product page and, if they want, the supplier's storefront.</li>
+              <li>They add the product to an RFQ list, or search again.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Screens</h3>
+            <ul>
+              <li>Search results with filters</li>
+              <li>Product page</li>
+              <li>Supplier storefront</li>
+              <li>RFQ list (items picked so far)</li>
+            </ul>
+          </div>
+        </div>
+        <p class="result"><strong>Result:</strong> the requester has a list of items to put in an RFQ (flow 4).</p>
+      </section>
+
+      <!-- Flow 4 -->
+      <section class="section" id="f4">
+        <div class="flow-head">
+          <h2><span class="flow-num">4</span>Create and publish an RFQ</h2>
+          <a class="top" href="#top">Back to top</a>
+        </div>
+        <p class="flow-goal">A requester asks suppliers for quotes, using catalog items or an uploaded bill of materials.</p>
+        <ul class="chips">
+          <li class="chip req">BUY-04</li>
+          <li class="chip req">BUY-05</li>
+          <li class="chip lane-chip RQ">Requester</li>
+          <li class="chip lane-chip SYS">Platform</li>
+          <li class="chip lane-chip SUP">Supplier</li>
+        </ul>
+        <div class="card diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph RQ["Requester"]
+    rq1(["Start RFQ"]) --> rq2{"Items from?"}
+    rq2 -->|BOM file| rq3["Upload Excel or CSV BOM"]
+    rq2 -->|Catalog| rq4["Review and fix line items"]
+    rq4 --> rq5["Set quantities, delivery location and bid deadline"] --> rq6{"Choose suppliers"}
+    rq6 -->|Pick by hand| rq7["Review and publish RFQ"]
+    rq8(["RFQ status: Bidding"])
+  end
+  subgraph SYS["Platform"]
+    sy1[["Parse BOM in the background"]]
+    sy2["Find verified suppliers matching category or HSN"]
+    sy3[["Send RFQ to suppliers"]]
+  end
+  subgraph SUP["Supplier"]
+    su1["RFQ appears in inbox, supplier is notified"]
+  end
+  rq3 --> sy1 --> rq4
+  rq6 -->|Auto-match| sy2 --> rq7
+  rq7 --> sy3 --> su1 --> rq8
+</pre>
+        </div>
+        <div class="grid grid-2 details">
+          <div class="card">
+            <h3>Steps</h3>
+            <ol>
+              <li>The requester starts an RFQ from their catalog items or uploads a bill of materials (BOM) as Excel or CSV.</li>
+              <li>A BOM is parsed in the background. The requester then reviews the line items and fixes any that were not read correctly.</li>
+              <li>They set quantities, the delivery location and the bid deadline. The RFQ can be saved as a draft at any time.</li>
+              <li>They pick suppliers by hand, or let the platform match verified suppliers by category or HSN code.</li>
+              <li>They publish the RFQ. The platform sends it to the suppliers, who are notified.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Screens</h3>
+            <ul>
+              <li>New RFQ: choose catalog items or BOM upload</li>
+              <li>BOM upload and parsing progress</li>
+              <li>Line item editor</li>
+              <li>RFQ details: quantities, delivery, deadline</li>
+              <li>Supplier selection</li>
+              <li>Review and publish</li>
+            </ul>
+          </div>
+        </div>
+        <p class="result"><strong>Result:</strong> RFQ status goes Draft → Published → Bidding. Suppliers can now bid (flow 5).</p>
+      </section>
+
+      <!-- Flow 5 -->
+      <section class="section" id="f5">
+        <div class="flow-head">
+          <h2><span class="flow-num">5</span>Compare bids and negotiate</h2>
+          <a class="top" href="#top">Back to top</a>
+        </div>
+        <p class="flow-goal">The requester compares quotes side by side, negotiates, and awards the RFQ to the best bid.</p>
+        <ul class="chips">
+          <li class="chip req">BUY-06</li>
+          <li class="chip req">BUY-07</li>
+          <li class="chip lane-chip RQ">Requester</li>
+          <li class="chip lane-chip SYS">Platform</li>
+          <li class="chip lane-chip SUP">Supplier</li>
+        </ul>
+        <div class="card diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph SUP["Supplier"]
+    su1["Submit bid"]
+    su2["Revise bid or keep it"]
+  end
+  subgraph SYS["Platform"]
+    sy1["Notify requester of bid"]
+  end
+  subgraph RQ["Requester"]
+    rq1["Open bid comparison"] --> rq2{"Good enough?"}
+    rq2 -->|Negotiate| rq3["Send counter-offer"]
+    rq2 -->|Yes| rq4["Close RFQ"] --> rq5{"Award?"}
+    rq5 -->|Award best bid| rq6(["RFQ Awarded"])
+    rq5 -->|No suitable bid| rq7(["RFQ Cancelled"])
+  end
+  su1 --> sy1 --> rq1
+  rq3 --> su2 --> sy1
+</pre>
+        </div>
+        <div class="grid grid-2 details">
+          <div class="card">
+            <h3>Steps</h3>
+            <ol>
+              <li>Suppliers submit bids. The requester is notified of each new bid.</li>
+              <li>The requester compares bids side by side: unit price, volume price tiers, MOQ, lead time and supplier rating.</li>
+              <li>They can send a counter-offer. The supplier revises the bid or keeps it, and the requester is notified again.</li>
+              <li>When the deadline passes, or the requester is ready, the RFQ is closed.</li>
+              <li>The requester awards the RFQ to the best bid, or cancels it if no bid is suitable.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Screens</h3>
+            <ul>
+              <li>RFQ page with bid list</li>
+              <li>Bid comparison matrix</li>
+              <li>Counter-offer form and negotiation history</li>
+              <li>Award or cancel confirmation</li>
+            </ul>
+          </div>
+        </div>
+        <p class="result"><strong>Result:</strong> RFQ status goes Bidding → Closed → Awarded or Cancelled. An awarded bid becomes a PO (flow 6).</p>
+      </section>
+
+      <!-- Flow 6 -->
+      <section class="section" id="f6">
+        <div class="flow-head">
+          <h2><span class="flow-num">6</span>Create and approve a PO</h2>
+          <a class="top" href="#top">Back to top</a>
+        </div>
+        <p class="flow-goal">The awarded bid becomes a purchase order, goes through the company's approval chain, and is sent to the supplier.</p>
+        <ul class="chips">
+          <li class="chip req">BUY-08</li>
+          <li class="chip req">BUY-09</li>
+          <li class="chip lane-chip RQ">Requester</li>
+          <li class="chip lane-chip SYS">Platform</li>
+          <li class="chip lane-chip AP">Approver</li>
+          <li class="chip lane-chip SUP">Supplier</li>
+        </ul>
+        <div class="card diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph RQ["Requester"]
+    rq1(["RFQ Awarded"]) --> rq2["Create PO from awarded bid"]
+    rq3["Review PO and submit for approval"]
+    rq4(["PO Rejected, requester notified"])
+    rq5(["PO Declined, requester notified"])
+  end
+  subgraph SYS["Platform"]
+    sy1["Calculate GST: CGST plus SGST within a state, IGST between states"]
+    sy2["Route to approver by amount and branch"]
+    sy3["Send PO to supplier"]
+  end
+  subgraph AP["Approver"]
+    ap1["Open PO, confirm with MFA"] --> ap2{"Decision"}
+    ap2 -->|Approve| ap3{"More levels?"}
+  end
+  subgraph SUP["Supplier"]
+    su1{"Accept PO?"}
+    su2(["PO Accepted, ready for payment"])
+  end
+  rq2 --> sy1 --> rq3 --> sy2 --> ap1
+  ap2 -->|Reject| rq4
+  ap3 -->|Yes| sy2
+  ap3 -->|No| sy3 --> su1
+  su1 -->|Accept| su2
+  su1 -->|Decline| rq5
+</pre>
+        </div>
+        <div class="grid grid-2 details">
+          <div class="card">
+            <h3>Steps</h3>
+            <ol>
+              <li>The requester creates a PO from the awarded bid.</li>
+              <li>The platform calculates GST: CGST and SGST when buyer and supplier are in the same state, IGST when they are in different states.</li>
+              <li>The requester reviews the PO and submits it for approval.</li>
+              <li>The platform routes the PO to an approver based on its amount and branch. The approver confirms with MFA and approves or rejects it.</li>
+              <li>If the amount needs more than one level, the PO goes to the next approver.</li>
+              <li>After the last approval, the PO is sent to the supplier, who accepts or declines it.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Screens</h3>
+            <ul>
+              <li>PO draft with GST breakdown</li>
+              <li>Approval queue (for approvers)</li>
+              <li>PO approval page with MFA prompt</li>
+              <li>PO status and approval history</li>
+            </ul>
+          </div>
+        </div>
+        <p class="result"><strong>Result:</strong> PO status goes Draft → Pending approval → Approved → Sent to supplier → Accepted. Finance can now pay (flow 7).</p>
+      </section>
+
+      <!-- Flow 7 -->
+      <section class="section" id="f7">
+        <div class="flow-head">
+          <h2><span class="flow-num">7</span>Pay into escrow</h2>
+          <a class="top" href="#top">Back to top</a>
+        </div>
+        <p class="flow-goal">Finance pays for an accepted PO. The platform holds the money in escrow until the goods are received.</p>
+        <ul class="chips">
+          <li class="chip req">BUY-10</li>
+          <li class="chip lane-chip FI">Finance</li>
+          <li class="chip lane-chip SYS">Platform</li>
+          <li class="chip lane-chip SUP">Supplier</li>
+        </ul>
+        <div class="card diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph FI["Finance"]
+    fi1(["PO Accepted"]) --> fi2["Open payment page for the PO"] --> fi3{"Payment method"}
+    fi3 -->|Online| fi4["Pay through payment gateway"]
+    fi3 -->|Bank transfer| fi5["Pay by NEFT or RTGS with the PO reference"]
+    fi6(["PO status: Paid"])
+  end
+  subgraph SYS["Platform"]
+    sy1["Confirm payment and hold it in escrow"]
+  end
+  subgraph SUP["Supplier"]
+    su1["Notified: PO paid, start dispatch"]
+  end
+  fi4 --> sy1
+  fi5 --> sy1
+  sy1 --> fi6
+  sy1 --> su1
+</pre>
+        </div>
+        <div class="grid grid-2 details">
+          <div class="card">
+            <h3>Steps</h3>
+            <ol>
+              <li>Finance opens the payment page for the accepted PO.</li>
+              <li>They pay online through the payment gateway, or by NEFT or RTGS bank transfer quoting the PO reference.</li>
+              <li>The platform confirms the payment and holds it in escrow.</li>
+              <li>The supplier is told the PO is paid and can start dispatch.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Screens</h3>
+            <ul>
+              <li>POs waiting for payment</li>
+              <li>Payment page: gateway or bank transfer details</li>
+              <li>Payment confirmation</li>
+            </ul>
+          </div>
+        </div>
+        <p class="result"><strong>Result:</strong> PO status goes Accepted → Paid. The supplier ships the goods (flow 8).</p>
+      </section>
+
+      <!-- Flow 8 -->
+      <section class="section" id="f8">
+        <div class="flow-head">
+          <h2><span class="flow-num">8</span>Delivery and goods receipt</h2>
+          <a class="top" href="#top">Back to top</a>
+        </div>
+        <p class="flow-goal">The requester tracks the shipment and confirms the goods arrived. This releases the money to the supplier.</p>
+        <ul class="chips">
+          <li class="chip req">BUY-11</li>
+          <li class="chip lane-chip SUP">Supplier</li>
+          <li class="chip lane-chip SYS">Platform</li>
+          <li class="chip lane-chip RQ">Requester</li>
+          <li class="chip lane-chip PA">Platform admin</li>
+        </ul>
+        <div class="card diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph SUP["Supplier"]
+    su1["Add dispatch and shipment details"]
+  end
+  subgraph SYS["Platform"]
+    sy1["Notify requester: PO Dispatched"]
+    sy2["Mark PO Received, queue for payout"]
+  end
+  subgraph RQ["Requester"]
+    rq1["Track shipment"] --> rq2["Receive goods and check against PO"] --> rq3["Confirm goods receipt (GRN)"]
+  end
+  subgraph PA["Platform admin"]
+    pa1["Release escrow in settlement run"] --> pa2(["PO Settled"])
+  end
+  su1 --> sy1 --> rq1
+  rq3 --> sy2 --> pa1
+</pre>
+        </div>
+        <div class="grid grid-2 details">
+          <div class="card">
+            <h3>Steps</h3>
+            <ol>
+              <li>The supplier adds dispatch and shipment details. The requester is notified.</li>
+              <li>The requester tracks the shipment until it arrives.</li>
+              <li>They check the goods against the PO and confirm the goods receipt note (GRN).</li>
+              <li>The platform marks the PO as received. A platform admin releases the escrow to the supplier in the next settlement run.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Screens</h3>
+            <ul>
+              <li>Open orders with delivery status</li>
+              <li>Shipment tracking</li>
+              <li>GRN confirmation form</li>
+            </ul>
+          </div>
+        </div>
+        <p class="result"><strong>Result:</strong> PO status goes Paid → Dispatched → Received → Settled.</p>
+      </section>
+
+      <!-- Flow 9 -->
+      <section class="section" id="f9">
+        <div class="flow-head">
+          <h2><span class="flow-num">9</span>Documents, history and reports</h2>
+          <a class="top" href="#top">Back to top</a>
+        </div>
+        <p class="flow-goal">Any buyer user finds past orders, downloads documents and follows spend.</p>
+        <ul class="chips">
+          <li class="chip req">BUY-12</li>
+          <li class="chip req">BUY-13</li>
+          <li class="chip lane-chip BU">Buyer user</li>
+          <li class="chip lane-chip SYS">Platform</li>
+        </ul>
+        <div class="card diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph BU["Buyer user"]
+    bu1(["Start"]) --> bu2{"What is needed?"}
+    bu2 -->|Past orders| bu3["Open order history and filter"]
+    bu2 -->|Documents| bu4["Download PO, invoice or GRN"]
+    bu2 -->|Spend| bu5["View spend reports"]
+    bu2 -->|Updates| bu6["Open notifications"]
+    bu3 --> bu4
+  end
+  subgraph SYS["Platform"]
+    sy1["Send email and SMS on every status change"]
+  end
+  sy1 --> bu6
+</pre>
+        </div>
+        <div class="grid grid-2 details">
+          <div class="card">
+            <h3>Steps</h3>
+            <ol>
+              <li>The user opens the order history and filters it to find an order.</li>
+              <li>From an order they download the PO, the supplier's invoice or the GRN.</li>
+              <li>They view spend reports for their company or branch.</li>
+              <li>The platform sends email and SMS notifications when an RFQ or PO changes status. Users also see them in the portal.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Screens</h3>
+            <ul>
+              <li>Order history</li>
+              <li>Order page with documents</li>
+              <li>Spend reports</li>
+              <li>Notification centre</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Based on REQUIREMENTS.md (BUY-01 to BUY-13) and the RFQ and PO state machines in API.md. Draft for the Discovery and design phase.</div>
+  </footer>
+</body>
+</html>

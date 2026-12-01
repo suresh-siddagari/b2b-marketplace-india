@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2B Marketplace User Flows</title>
+  <meta name="description" content="User flows for the buyer portal, supplier portal and admin console of the B2B Marketplace India.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">B2B Marketplace India</a>
+      <nav class="site-nav" aria-label="Portals">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="buyer.html">Buyer portal</a>
+        <a href="buyer-prototype.html">Buyer prototype</a>
+        <a class="disabled" aria-disabled="true">Supplier portal</a>
+        <a class="disabled" aria-disabled="true">Admin console</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>User flows</h1>
+      <p class="lead">A B2B procurement marketplace for India. Verified buyers and suppliers trade through RFQs, purchase orders, escrow payment, goods receipt and settlement. These pages show how each type of user moves through the three portals.</p>
+
+      <section class="grid grid-3" aria-label="Portals">
+        <a class="card portal-card" href="buyer.html" style="text-decoration:none;color:inherit">
+          <span class="status ready">Ready</span>
+          <h2>Buyer portal</h2>
+          <p>Buyer companies search the catalog, send RFQs, compare bids, approve POs, pay into escrow and confirm goods receipt.</p>
+          <span style="color:var(--accent);font-weight:600">View 9 flows →</span>
+        </a>
+        <div class="card portal-card">
+          <span class="status soon">Coming next</span>
+          <h2>Supplier portal</h2>
+          <p>Supplier companies manage their storefront and catalog, bid on RFQs, fulfil POs and track settlements.</p>
+        </div>
+        <div class="card portal-card">
+          <span class="status soon">Coming next</span>
+          <h2>Admin console</h2>
+          <p>The platform team verifies companies (KYB), manages accounts, commissions and settlements, and monitors the platform.</p>
+        </div>
+      </section>
+      <p style="margin-top:16px"><a href="buyer-prototype.html"><strong>Try the clickable buyer portal prototype →</strong></a> <span class="muted">Search, RFQ, bid comparison, PO approval with MFA, escrow payment and goods receipt, with sample data.</span></p>
+
+      <section class="section">
+        <h2>End-to-end flow</h2>
+        <p class="muted">The five stages from the solution blueprint, across all three portals.</p>
+        <ol class="journey">
+          <li><div class="step"><strong>KYB onboarding</strong><small>GSTIN and PAN checks, admin approval</small></div></li>
+          <li><div class="step"><strong>RFQ broadcast</strong><small>Catalog search or BOM upload</small></div></li>
+          <li><div class="step"><strong>Bid and negotiate</strong><small>Side-by-side quotes, counter-offers</small></div></li>
+          <li><div class="step"><strong>PO and payment</strong><small>Multi-level approval, escrow</small></div></li>
+          <li><div class="step"><strong>GRN and settle</strong><small>Goods receipt, supplier payout</small></div></li>
+        </ol>
+      </section>
+
+      <section class="section">
+        <h2>Terms used</h2>
+        <div class="card table-scroll">
+          <table>
+            <tr><th>Term</th><th>Meaning</th></tr>
+            <tr><td>KYB</td><td>Know your business: verifying a company with GSTIN, PAN and documents</td></tr>
+            <tr><td>RFQ</td><td>Request for quotation sent by a buyer to suppliers</td></tr>
+            <tr><td>BOM</td><td>Bill of materials: a list of items, uploaded as Excel or CSV</td></tr>
+            <tr><td>MOQ</td><td>Minimum order quantity</td></tr>
+            <tr><td>PO</td><td>Purchase order created from an awarded bid</td></tr>
+            <tr><td>Escrow</td><td>Buyer's payment held by the platform until the goods are received</td></tr>
+            <tr><td>GRN</td><td>Goods receipt note: the buyer confirms the goods arrived</td></tr>
+            <tr><td>HSN</td><td>Product classification code used for GST in India</td></tr>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Based on REQUIREMENTS.md and API.md in the b2b-marketplace-india repository. Flows are a draft for the Discovery and design phase.</div>
+  </footer>
+</body>
+</html>
